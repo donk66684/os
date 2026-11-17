@@ -1,6 +1,6 @@
 # ucore Lab4：进程管理
 
-清华大学操作系统课程实验 Lab4（RISC-V64 / Sv39）完整实现。
+ Lab4（RISC-V64 / Sv39）完整实现。
 
 本实验在 Lab2/Lab3 的基础上完成两件事：
 
@@ -17,8 +17,7 @@
 | **2413740** | 武智杰 | lab3 沿用（`kern/trap/trapentry.S`、`kern/trap/trap.c`）、**功能模块二**（进程创建及初始化）、**功能模块三上半**（`cpu_idle` / `proc_run`）、`kern/process/switch.S`（`switch_to`） |
 | **2412891** | 冯鑫科 | lab2 沿用（`kern/mm/pmm.c::page_init`、`kern/mm/default_pmm.c` best-fit、`kern/mm/best_fit_pmm.h`）、**功能模块一**（虚拟内存页操作）、**功能模块三下半**（`kern/schedule/sched.c::schedule`） |
 
-代码中保留了骨架原有的 `lab2` / `lab3` / `LAB4 functionN` 注释，
-并把 `YOUR CODE` 替换为对应学号。
+
 
 ---
 
@@ -34,7 +33,7 @@
 | Git for Windows | — | `D:\Application\Git`（提供 `sh`/`sed`） |
 | Python | 3.x | 仅自动评测需要 |
 
-### 2.2 用 VSCode + Git Bash 复现（推荐，也是实验要求的路线）
+### 2.2 用 VSCode + Git Bash 复现
 
 1. VSCode 打开 **`lab4_new`** 目录；
 2. 打开集成终端，把默认终端切成 **Git Bash**
@@ -49,7 +48,7 @@ make qemu     # 人眼看现象，Ctrl+C 退出
 make grade    # 官方评测，期望 Total Score: 30/30
 ```
 
-### 2.3 用 VSCode 任务面板（等价，点着跑）
+### 2.3 用 VSCode 任务面板
 
 `Ctrl+Shift+P` → `Tasks: Run Task`：
 
@@ -105,7 +104,7 @@ kernel panic at kern/process/proc.c:208:
 > 而 Lab4 的 `do_exit()` 就是一句 `panic("process exit!!.\n")`，
 > 真正的进程退出与回收属于后续实验。
 
-自动评测（`make grade`，官方目标）：
+自动评测（`make grade`）：
 
 ```text
   -check PMM:                                OK

@@ -1,0 +1,19 @@
+# Keep POSIX-shell-driven files at LF so that `make` / `sh` work after a fresh
+# clone on Windows (core.autocrlf would otherwise rewrite them to CRLF and
+# break `sh tools/grade.sh`, `mkdir -p`, `sed`, etc.).
+*.sh        text eol=lf
+*.mk        text eol=lf
+Makefile    text eol=lf
+*.S         text eol=lf
+*.s         text eol=lf
+*.c         text eol=lf
+*.h         text eol=lf
+*.py        text eol=lf
+*.md        text eol=lf
+*.json      text eol=lf
+*.ld        text eol=lf
+*.txt       text eol=lf
+.gitignore  text eol=lf
+
+# PowerShell scripts are CRLF by convention.
+*.ps1       text eol=crlf

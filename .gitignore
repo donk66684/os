@@ -1,0 +1,28 @@
+# 编译产物
+obj/
+bin/
+
+# make grade 的临时副本与产物
+.grade_tmp/
+.gdb.in
+.qemu.out
+
+# 本地运行时留下的 QEMU 串口日志
+.qemu-run.log
+.qemu-run.err
+.q.log
+.q.err
+.q.out
+.q.pid
+.q2.log
+*.log
+
+# 编辑器 / 系统
+.vscode/ipch/
+*.su
+*.user
+*.tmp
+Thumbs.db
+
+# 本地复现笔记（不随仓库提交）
+文档/

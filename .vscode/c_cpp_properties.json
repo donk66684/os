@@ -1,0 +1,47 @@
+{
+    "configurations": [
+        {
+            "name": "ucore-lab5",
+            "includePath": [
+                "${workspaceFolder}/libs",
+                "${workspaceFolder}/kern",
+                "${workspaceFolder}/kern/debug",
+                "${workspaceFolder}/kern/driver",
+                "${workspaceFolder}/kern/init",
+                "${workspaceFolder}/kern/libs",
+                "${workspaceFolder}/kern/mm",
+                "${workspaceFolder}/kern/process",
+                "${workspaceFolder}/kern/schedule",
+                "${workspaceFolder}/kern/sync",
+                "${workspaceFolder}/kern/syscall",
+                "${workspaceFolder}/kern/trap",
+                "${workspaceFolder}/user/libs",
+                "${workspaceFolder}/tools"
+            ],
+            "defines": [
+                "__riscv",
+                "__riscv_xlen=64",
+                "__riscv64"
+            ],
+            "compilerPath": "D:/Study/OS/.tools/riscv-toolchain/riscv64-unknown-elf-toolchain-10.2.0-2020.12.8-x86_64-w64-mingw32/bin/riscv64-unknown-elf-gcc.exe",
+            "compilerArgs": [
+                "-mcmodel=medany",
+                "-march=rv64gc",
+                "-mabi=lp64d",
+                "-ffreestanding",
+                "-nostdinc"
+            ],
+            "cStandard": "gnu99",
+            "intelliSenseMode": "gcc-x64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/libs",
+                    "${workspaceFolder}/kern",
+                    "${workspaceFolder}/user"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}

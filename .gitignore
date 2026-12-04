@@ -26,3 +26,7 @@ Thumbs.db
 
 # 本地复现笔记（不随仓库提交）
 文档/
+
+# 双重 gdb 运行产物
+.double-gdb/
+.gdb-serial.txt

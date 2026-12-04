@@ -73,6 +73,21 @@ VSCode 里也可以直接 `Ctrl+Shift+P` → `Tasks: Run Task`，选择
 `make grade` 卡住不动，检查 `tools/grade.sh` 的 `run_qemu` 是不是"后台启动 + 定时 kill"版本；
 `make grade` 结束之后 `bin/` 是空的（官方行为，会先 `make clean`），重新 `make` 即可。
 
+## 分支任务：用双重 gdb 观察 ecall / sret
+
+实验指导书的分支任务要求观察 `ecall` 和 `sret` 是怎么被 QEMU 处理的，
+做法是"两套 gdb"：一套连 QEMU 的 gdbstub 看内核和用户程序，另一套直接调试 QEMU 自己。
+
+脚本在 `tools/gdb/`，在 WSL 里执行一条命令即可（前置条件见脚本头的注释）：
+
+```bash
+sh tools/gdb/run_double_gdb.sh
+```
+
+输出在 `.double-gdb/host.log`（QEMU 视角：`riscv_raise_exception` / `riscv_cpu_do_interrupt` / `helper_sret`）
+和 `.double-gdb/guest.log`（内核视角：`ecall` 前后、`sret` 前后的寄存器）。
+宿主侧需要**带调试符号的 qemu**（本机用的是 WSL 里编的 6.2.0），发行版自带的那个是 strip 过的。
+
 ## 自动评测结果
 
 `make grade` 会为 13 个用户程序分别构建内核、跑一次 QEMU 并核对串口输出（每个用例 10 分）。
